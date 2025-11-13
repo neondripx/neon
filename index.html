@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Drip X - Moda Futurista</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --neon-pink: #ff2a6d;
+      --neon-blue: #05d9e8;
+      --neon-purple: #d300c5;
+      --neon-green: #00ff9d;
+      --dark-bg: #0d0221;
+      --deep-blue: #1a1b41;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Rajdhani", sans-serif;
+    }
+
+    body {
+      background-color: var(--dark-bg);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(13, 2, 33, 0.9);
+      backdrop-filter: blur(10px);
+      padding: 15px 0;
+      border-bottom: 1px solid var(--neon-purple);
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(45deg, var(--neon-pink), var(--neon-blue));
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: neon-glow 3s infinite alternate;
+      text-decoration: none;
+    }
+
+    @keyframes neon-glow {
+      0%,100% { text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink); }
+      50% { text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-green); }
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.2rem;
+      transition: all 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--neon-green); }
+
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.5rem;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: var(--neon-pink);
+      color: white;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-size: 0.8rem;
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 70px;
+      text-align: center;
+      background: radial-gradient(circle at center, transparent, var(--dark-bg) 70%),
+      url("https://images.unsplash.com/photo-1529333166437-7750a6dd5a70") no-repeat center/cover;
+    }
+
+    .hero h1 {
+      font-size: 4.5rem;
+      background: linear-gradient(45deg, var(--neon-pink), var(--neon-blue));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p { font-size: 1.4rem; margin: 20px 0; }
+
+    .cta-button {
+      padding: 15px 40px;
+      background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+      color: white;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 15px var(--neon-blue);
+    }
+
+    section { padding: 100px 20px; min-height: 100vh; }
+
+    .section-title {
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: "";
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue));
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+    }
+
+    .product-carousel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .product-card {
+      width: 280px;
+      background: var(--deep-blue);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: all 0.3s;
+      text-align: center;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 15px var(--neon-blue);
+    }
+
+    .product-image {
+      height: 280px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .product-info { padding: 20px; }
+
+    .product-name { font-size: 1.4rem; color: var(--neon-blue); }
+
+    .product-price { font-size: 1.2rem; margin: 10px 0; }
+
+    .add-cart {
+      background: linear-gradient(45deg, var(--neon-green), var(--neon-blue));
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: bold;
+      color: var(--dark-bg);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .add-cart:hover { transform: scale(1.1); box-shadow: 0 0 10px var(--neon-green); }
+
+    .cart-modal {
+      display: none;
+      position: fixed;
+      top: 80px;
+      right: 30px;
+      background: var(--deep-blue);
+      border: 2px solid var(--neon-purple);
+      border-radius: 10px;
+      width: 300px;
+      padding: 20px;
+      z-index: 2000;
+    }
+
+    .cart-modal h3 { text-align: center; color: var(--neon-green); margin-bottom: 15px; }
+
+    .cart-items { max-height: 200px; overflow-y: auto; }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 5px 0;
+    }
+
+    .checkout {
+      background: var(--neon-pink);
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 5px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* 🟣 Animación del mensaje flotante */
+    .cart-message {
+      position: fixed;
+      top: 20%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0,0,0,0.7);
+      padding: 15px 30px;
+      border-radius: 10px;
+      border: 2px solid var(--neon-green);
+      color: var(--neon-green);
+      font-size: 1.3rem;
+      text-align: center;
+      animation: fadeUp 1.5s ease-out forwards;
+      pointer-events: none;
+      z-index: 5000;
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translate(-50%, 0); }
+      20% { opacity: 1; transform: translate(-50%, -30px); }
+      80% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, -80px); }
+    }
+
+    footer {
+      background: rgba(13, 2, 33, 0.9);
+      text-align: center;
+      padding: 30px;
+      border-top: 1px solid var(--neon-purple);
+      color: var(--neon-green);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="#inicio" class="logo">Neon Drip X</a>
+      <div class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#productos">Productos</a>
+        <a href="#coleccion">Colección</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+        <div class="cart-icon" id="cartBtn">🛒<span class="cart-count" id="cartCount">0</span></div>
+      </div>
+    </nav>
+  </header>
+
+  <section id="inicio" class="hero">
+    <div>
+      <h1>Moda del Futuro</h1>
+      <p>Explora prendas que brillan con energía neón y estilo cibernético.</p>
+      <a href="#productos" class="cta-button">Explorar Ahora</a>
+    </div>
+  </section>
+
+  <section id="productos">
+    <h2 class="section-title">Productos Futuristas</h2>
+    <div class="product-carousel">
+      <div class="product-card"><div class="product-image" style="background-image:url('https://images.unsplash.com/photo-1521572163474-6864f9cf17ab');"></div><div class="product-info"><h3 class="product-name">Chaqueta Neón</h3><p class="product-price">$120.00</p><button class="add-cart">Agregar al Carrito</button></div></div>
+      <div class="product-card"><div class="product-image" style="background-image:url('https://images.unsplash.com/photo-1512436991641-6745cdb1723f');"></div><div class="product-info"><h3 class="product-name">Sudadera CyberGlow</h3><p class="product-price">$85.00</p><button class="add-cart">Agregar al Carrito</button></div></div>
+      <div class="product-card"><div class="product-image" style="background-image:url('https://images.unsplash.com/photo-1542062703-3b57d2f6a620');"></div><div class="product-info"><h3 class="product-name">Pantalón Luminix</h3><p class="product-price">$95.00</p><button class="add-cart">Agregar al Carrito</button></div></div>
+      <div class="product-card"><div class="product-image" style="background-image:url('https://images.unsplash.com/photo-1516762689617-e1cffcef479d');"></div><div class="product-info"><h3 class="product-name">Zapatillas NeoStep</h3><p class="product-price">$140.00</p><button class="add-cart">Agregar al Carrito</button></div></div>
+      <div class="product-card"><div class="product-image" style="background-image:url('https://images.unsplash.com/photo-1519741497674-611481863552');"></div><div class="product-info"><h3 class="product-name">Gafas Holográficas</h3><p class="product-price">$65.00</p><button class="add-cart">Agregar al Carrito</button></div></div>
+    </div>
+  </section>
+
+  <section id="coleccion">
+    <h2 class="section-title">Colección 2088</h2>
+    <p style="text-align:center; font-size:1.3rem; max-width:800px; margin:auto;">Una línea inspirada en la energía del mañana, diseñada para quienes no temen destacar.</p>
+  </section>
+
+  <section id="nosotros">
+    <h2 class="section-title">Quiénes Somos</h2>
+    <p style="max-width:800px; margin:auto; font-size:1.3rem; line-height:1.8; text-align:center;">En <strong>Neon Drip X</strong> creemos que la moda es una forma de expresión. Creamos diseños inspirados en la cultura digital, el arte futurista y la energía del neón.</p>
+  </section>
+
+  <section id="contacto">
+    <h2 class="section-title">Contáctanos</h2>
+    <form class="contact-form" style="max-width:600px;margin:auto;display:flex;flex-direction:column;gap:15px;">
+      <input type="text" placeholder="Tu Nombre" required />
+      <input type="email" placeholder="Tu Correo" required />
+      <textarea placeholder="Tu Mensaje" rows="5" required></textarea>
+      <button type="submit" class="cta-button">Enviar Mensaje</button>
+    </form>
+  </section>
+
+  <div class="cart-modal" id="cartModal">
+    <h3>🛍️ Tu Carrito</h3>
+    <div class="cart-items" id="cartItems"></div>
+    <button class="checkout" id="checkoutBtn">Finalizar Compra</button>
+  </div>
+
+  <footer>
+    <p>© 2025 Neon Drip X | Moda del Futuro</p>
+  </footer>
+
+  <script>
+    const cartBtn = document.getElementById("cartBtn");
+    const cartModal = document.getElementById("cartModal");
+    const addCartButtons = document.querySelectorAll(".add-cart");
+    const cartCount = document.getElementById("cartCount");
+    const cartItems = document.getElementById("cartItems");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    let cart = [];
+
+    cartBtn.addEventListener("click", () => {
+      cartModal.style.display = cartModal.style.display === "block" ? "none" : "block";
+    });
+
+    addCartButtons.forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const product = e.target.parentElement;
+        const name = product.querySelector(".product-name").textContent;
+        const price = product.querySelector(".product-price").textContent;
+        cart.push({ name, price });
+        updateCart();
+        showCartMessage(name);
+        buttonEffect(e.target);
+      });
+    });
+
+    function updateCart() {
+      cartItems.innerHTML = "";
+      cart.forEach((item) => {
+        const div = document.createElement("div");
+        div.classList.add("cart-item");
+        div.innerHTML = `<span>${item.name}</span><span>${item.price}</span>`;
+        cartItems.appendChild(div);
+      });
+      cartCount.textContent = cart.length;
+    }
+
+    function showCartMessage(productName) {
+      const msg = document.createElement("div");
+      msg.classList.add("cart-message");
+      msg.textContent = `✔ ${productName} agregado al carrito`;
+      document.body.appendChild(msg);
+      setTimeout(() => msg.remove(), 1500);
+    }
+
+    function buttonEffect(button) {
+      button.style.background = "linear-gradient(45deg, var(--neon-pink), var(--neon-purple))";
+      button.style.color = "white";
+      setTimeout(() => {
+        button.style.background = "linear-gradient(45deg, var(--neon-green), var(--neon-blue))";
+        button.style.color = "var(--dark-bg)";
+      }, 600);
+    }
+
+    checkoutBtn.addEventListener("click", () => {
+      alert("✨ Gracias por tu compra futurista en Neon Drip X ✨");
+      cart = [];
+      updateCart();
+      cartModal.style.display = "none";
+    });
+  </script>
+</body>
+</html>
